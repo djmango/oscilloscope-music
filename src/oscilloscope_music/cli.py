@@ -41,6 +41,10 @@ def main():
     ap.add_argument("--no-render", action="store_true",
                     help="write only the WAV (no video frames or mux)")
     ap.add_argument("--fps", type=int, default=30)
+    ap.add_argument("--width", type=int, default=960,
+                    help="render width in px (default 960)")
+    ap.add_argument("--height", type=int, default=540,
+                    help="render height in px (default 540)")
     args = ap.parse_args()
 
     out = Path(args.out)
@@ -56,8 +60,9 @@ def main():
 
     if not args.no_render:
         print("rendering...")
-        render_frames(L, R, dur_s, frames_dir)
-        mp4, size = mux(frames_dir, wav_path, mp4_path)
+        render_frames(L, R, dur_s, frames_dir, fps=args.fps,
+                      width=args.width, height=args.height)
+        mp4, size = mux(frames_dir, wav_path, mp4_path, fps=args.fps)
         print(f"MP4 {mp4}  {size // 1024}KB")
     else:
         print("--no-render: skipped video")

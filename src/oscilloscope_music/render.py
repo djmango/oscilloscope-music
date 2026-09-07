@@ -18,30 +18,31 @@ COLOR = dict(pad=(0.20, 0.95, 0.30), bass=(0.25, 0.75, 1.0),
              mel=(1.0, 0.62, 0.08), drum=(1.0, 1.0, 1.0))
 
 
-def _coords(L, R):
+def _coords(L, R, w, h):
     coords = {}
     for v in VOICES:
-        x = (L[v] * 0.42 + 0.5) * W
-        y = (R[v] * 0.42 + 0.5) * H
-        coords[v] = (np.clip(x, 0, W - 1).astype(int),
-                     np.clip(y, 0, H - 1).astype(int))
+        x = (L[v] * 0.42 + 0.5) * w
+        y = (R[v] * 0.42 + 0.5) * h
+        coords[v] = (np.clip(x, 0, w - 1).astype(int),
+                     np.clip(y, 0, h - 1).astype(int))
     return coords
 
 
-def render_frames(L, R, dur_s, out_dir, t0=0.0, t1=None, fps=FPS):
+def render_frames(L, R, dur_s, out_dir, t0=0.0, t1=None, fps=FPS,
+                  width=W, height=H):
     """Render phosphor frames to out_dir/fNNNNN.png. Returns frame count."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     SR = 44100
     t1 = dur_s if t1 is None else min(t1, dur_s)
     f0, f1 = int(t0 * fps), int(t1 * fps)
-    coords = _coords(L, R)
-    bufs = {v: np.zeros((H, W), dtype=np.float32) for v in VOICES}
+    coords = _coords(L, R, width, height)
+    bufs = {v: np.zeros((height, width), dtype=np.float32) for v in VOICES}
 
     for fi in range(f0, f1):
         i0 = int(fi / fps * SR)
         n = int(SR / fps * 0.92)
-        img = np.zeros((H, W, 3), dtype=np.float32)
+        img = np.zeros((height, width, 3), dtype=np.float32)
         for v in VOICES:
             b = bufs[v]
             b *= DECAY[v]
