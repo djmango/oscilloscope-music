@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oscilloscope Music — player demos</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0b0b0f; color: #e8e8ee; }
+  header { padding: 1.2rem 1.4rem; border-bottom: 1px solid #222; font-weight: 600; font-size: 1.1rem; }
+  main { max-width: 860px; margin: 0 auto; padding: 1.4rem; }
+  .demo { margin-bottom: 2.6rem; }
+  .demo h2 { font-size: 1.05rem; margin: 0 0 0.3rem; }
+  .demo p { color: #9a9aa5; font-size: 0.85rem; margin: 0 0 0.8rem; line-height: 1.4; }
+  .wrap { width: 100%; max-width: 640px; background: #000; border-radius: 8px; overflow: hidden; }
+  video { width: 100%; display: block; aspect-ratio: 16/9; background: #000; }
+  .green-theme { --plyr-color-main: #38e07a; background: #000; border-radius: 8px; overflow: hidden; }
+  /* hide default controls so the API renders its own chrome */
+  video.no-native::-webkit-media-controls { display: none !important; }
+  video.no-native { -webkit-appearance: none; }
+</style>
+</head>
+<body>
+<header>Oscilloscope Music · Player demos</header>
+<main>
+
+  <section class="demo">
+    <h2>1. Plain &lt;video&gt; (native)</h2>
+    <p>The browser's own controls. Zero JS, zero dependencies. Simple and honest.</p>
+    <div class="wrap"><video src="https://share.skg.gg/u/XdEWxt.mp4" controls poster="https://share.skg.gg/u/VHi1sq.png" preload="metadata"></video></div>
+  </section>
+
+  <section class="demo">
+    <h2>2. Video.js</h2>
+    <p>The classic embed: big play button, progress bar, volume, fullscreen. Small JS+CSS lib, CDN-hosted.</p>
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet">
+    <div class="wrap"><video id="vjs" class="video-js vjs-theme-city" controls preload="metadata" poster="https://share.skg.gg/u/VHi1sq.png" data-setup='{}'><source src="https://share.skg.gg/u/XdEWxt.mp4" type="video/mp4"></video></div>
+  </section>
+
+  <section class="demo">
+    <h2>3. Plyr</h2>
+    <p>Modern minimal controls, great mobile layout. Tiny (~50KB).</p>
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css">
+    <div class="green-theme"><video id="plyr" class="no-native" src="https://share.skg.gg/u/XdEWxt.mp4" poster="https://share.skg.gg/u/VHi1sq.png" controls preload="metadata"></video></div>
+  </section>
+
+  <section class="demo">
+    <h2>4. Minimal frameless</h2>
+    <p>No visible controls until you tap — a stripped-down player, poster, tap-to-play. Feels like media, not a widget.</p>
+    <div class="wrap">
+      <video id="min" class="no-native" src="https://share.skg.gg/u/XdEWxt.mp4" poster="https://share.skg.gg/u/VHi1sq.png" preload="metadata" playsinline></video>
+    </div>
+  </section>
+
+  <section class="demo">
+    <h2>5. Fullscreen-first (immersive)</h2>
+    <p>Opens fullscreen on play, hardware-accelerated, letterboxed. Best for a phone: tap → cinematic.</p>
+    <div class="wrap">
+      <video id="fs" class="no-native" src="https://share.skg.gg/u/XdEWxt.mp4" poster="https://share.skg.gg/u/VHi1sq.png" preload="metadata" playsinline></video>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+<script>
+// Plyr (lib)
+const plyr = new Plyr('#plyr', {
+  controls: ['play-large','play','progress','current-time','duration','mute','volume','fullscreen'],
+  settings: ['speed','quality'],
+});
+// Minimal frameless
+(function(){
+  const v = document.getElementById('min');
+  const big = document.createElement('div');
+  big.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;';
+  big.innerHTML = '<svg width="72" height="72" viewBox="0 0 24 24" fill="rgba(255,255,255,.85)"><path d="M8 5v14l11-7z"/></svg>';
+  const wrapper = v.parentElement;
+  wrapper.style.position = 'relative';
+  wrapper.appendChild(big);
+  wrapper.addEventListener('click', () => {
+    if (v.paused) { v.play(); big.style.display='none'; }
+    else { v.pause(); big.style.display='flex'; }
+  });
+})();
+// Fullscreen-first
+(function(){
+  const v = document.getElementById('fs');
+  v.addEventListener('click', () => { v.requestFullscreen && v.requestFullscreen(); v.play(); });
+  v.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) v.play(); });
+})();
+</script>
+</body>
+</html>
