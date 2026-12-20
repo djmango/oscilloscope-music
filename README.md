@@ -45,4 +45,8 @@ All composition in this repo is original (melody, harmony, arrangement, synthesi
 
 ## License
 
-MIT
+Original project work in this revision is source-available under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
+
+[Earlier versions](https://github.com/djmango/oscilloscope-music/tree/f1315f22b01a9baa9147c173ff00d3279212eff8) retain their original terms. Third-party rights and notices are unchanged.
+
+New original contributions must be offered under MITNC-1.0 unless agreed otherwise in writing. Identify third-party material and its license when submitting.

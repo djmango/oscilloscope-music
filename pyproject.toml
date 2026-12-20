@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Genuine oscilloscope music: the stereo audio IS the drawing (L = scope X, R = scope Y). Composed with numpy, rendered with Pillow + ffmpeg."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = { file = "LICENSE" }
 dependencies = [
     "numpy>=2.0",
     "pillow>=10.0",
